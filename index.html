@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habit Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="app-header">
+      <h1>Habit Tracker</h1>
+      <p class="tagline">Build consistency, track progress, and keep streaks alive.</p>
+    </header>
+
+    <div class="chart-preview">
+      <canvas id="consistencyChart" aria-label="Consistency chart" role="img"></canvas>
+      <button id="viewGraph" title="Open detailed graph">View Graph</button>
+    </div>
+
+    <!-- Add Habit -->
+    <div class="add-habit">
+      <label for="habitInput" class="visually-hidden">New habit</label>
+      <input type="text" id="habitInput" placeholder="Add a new habit (e.g., Read 30 minutes)" aria-label="New habit">
+      <button id="addBtn" aria-label="Add habit">Add</button>
+      <div class="actions">
+        <button id="exportBtn" title="Export habits">Export</button>
+        <button id="importBtn" title="Import habits">Import</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none">
+      </div>
+    </div>
+
+    <!-- Habit List -->
+    <div id="habitList" role="list" aria-live="polite"></div>
+
+    <footer class="app-footer">Made with ♥ — Keep going.</footer>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+        <h2 id="editTitle">Edit Habit</h2>
+        <input id="editInput" type="text" />
+        <div class="modal-actions">
+          <button id="saveEdit">Save</button>
+          <button id="cancelEdit">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graph Modal -->
+    <div id="graphModal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="graphTitle">
+        <h2 id="graphTitle">Consistency (Last 14 days)</h2>
+        <canvas id="graphCanvas"></canvas>
+        <div class="modal-actions">
+          <button id="closeGraph">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

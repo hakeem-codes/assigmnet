@@ -1,0 +1,97 @@
+:root{
+  --bg:#0f1720;
+  --card:#0f1726;
+  --muted:#9aa4b2;
+  --accent:#22c55e;
+  --accent-2:#06b6d4;
+  --surface:#0b1020;
+  --radius:12px;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #071019 120%);
+  color: #e6eef6;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:28px 16px;
+}
+
+.container{
+  width:100%;
+  max-width:720px;
+}
+
+.app-header{ text-align:center; margin-bottom:18px }
+.app-header h1{ margin:0; font-size:28px }
+.tagline{ margin:6px 0 0; color:var(--muted); font-size:13px }
+
+.add-habit{
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+  align-items:center;
+}
+
+.add-habit input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--surface);
+  color:inherit;
+  font-size:15px;
+}
+
+.add-habit button{
+  padding:10px 14px;
+  border-radius:10px;
+  background:linear-gradient(180deg,var(--accent),#16a34a);
+  border:none; color:#042a11; cursor:pointer; font-weight:600;
+}
+
+.actions{ display:flex; gap:8px }
+.actions button{ padding:8px 10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); cursor:pointer }
+
+.habit{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:var(--radius); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 4px 18px rgba(2,6,23,0.6); }
+
+.habit-left{ display:flex; flex-direction:column }
+.habit-name{ font-weight:600 }
+.habit-meta{ color:var(--muted); font-size:12px }
+
+.habit-controls{ display:flex; gap:8px; align-items:center }
+.habit-controls button{ padding:8px 10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit; cursor:pointer }
+.complete-btn{ background:transparent; border:1px solid rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px }
+.edit-btn{ background:transparent }
+.delete-btn{ color:#ff6b6b; border-color: rgba(255,107,107,0.12) }
+
+.completed{ opacity:0.6; text-decoration:line-through }
+
+.empty{ color:var(--muted); padding:12px; text-align:center }
+
+.app-footer{ margin-top:18px; color:var(--muted); text-align:center; font-size:13px }
+
+/* Modal */
+.modal{ display:none; position:fixed; inset:0; background:rgba(2,6,23,0.6); align-items:center; justify-content:center; }
+.modal-content{ background:var(--card); padding:18px; border-radius:12px; width:90%; max-width:420px }
+.modal-content h2{ margin:0 0 12px }
+.modal-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:12px }
+.modal-actions button{ padding:8px 12px; border-radius:8px }
+
+.visually-hidden{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap }
+
+.chart-preview{ display:flex; align-items:center; gap:12px; margin-bottom:12px }
+.chart-preview canvas{ width:180px; height:80px; background:transparent; border-radius:8px }
+.chart-preview button{ padding:8px 10px }
+
+@media (max-width:480px){
+  .container{ padding:0 8px }
+  .app-header h1{ font-size:22px }
+  .add-habit input{ font-size:14px }
+  .chart-preview canvas{ width:140px; height:70px }
+}
